@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figma5</title>
+    <link rel="stylesheet" href="../CSS/style5.css">
+</head>
+<body>
+    <header>
+    <div class="navbar">
+    <div class="left-section">
+      <img src="https://navisoft.com.vn/images/icon/lohg%202-48.png" alt="Logo" class="logo" />
+      <a href="#" class="active">Giao dịch phái sinh</a>
+      <a href="#">Chuyển tiền</a>
+      <a href="#">Sao kê tiền</a>
+      <a href="#">Danh mục tài sản</a>
+      <a href="#">Thông tin tài khoản</a>
+    </div>
+    <div class="right-section">
+      <span>Xin chào, sangdd002</span>
+      <div class="user-info">
+        <span>0025458 - Do Duy Sang</span>
+        <div class="lang-switch">
+          <span>VN</span>
+          <img src="flag.png" alt="Flag" />
+        </div>
+      </div>
+    </div>
+  </div>
+    </header>
+
+
+    <div class="transfer-bar">
+        <span class="title">Chuyển tiền Online</span>
+        <button class="transfer-btn" type = "button">Chuyển khoản</button>
+    </div>
+
+    <!-- figma6 -->
+    <div id="transferModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Chuyển khoản</h2>
+            <form>
+                <label>Người nhận</label>
+                <input type="text" placeholder="Nhập tên người nhận">
+
+                <label>Số tài khoản</label>
+                <input type="text" placeholder="Nhập số tài khoản">
+
+                <label>Số tiền</label>
+                <input type="number" placeholder="Nhập số tiền">
+
+                <label>Nội dung</label>
+                <textarea placeholder="Nhập nội dung chuyển"></textarea>
+
+                <button type="submit">Tiếp tục</button>
+            </form>
+        </div>
+    </div>
+<!-- end figma6 -->
+
+
+    <div class="history-bar">
+        <a href="#" class="active">Lịch sử chuyển tiền</a>
+        <span>Trạng thái các lệnh chuyển tiền</span>
+    </div>
+
+    <div class="filter-bar">
+        <div class="filter-item">
+            <label>Tài khoản</label>
+            <select>
+                <option>206582897</option>
+            </select>
+        </div>
+
+        <div class="filter-item">
+            <label>Từ ngày</label>
+            <input type="date" value="2024-08-29">
+        </div>
+
+        <div class="filter-item">
+            <label>Đến ngày</label>
+            <input type="date" value="2024-10-29">
+        </div>
+
+        <div class="filter-item">
+            <label>Số tài khoản nhận</label>
+            <select>
+                <option>206582897</option>
+            </select>
+        </div>
+
+        <div class="filter-item">
+            <label>Trạng thái</label>
+            <select>
+                <option>All</option>
+            </select>
+        </div>
+
+        <button class="search-btn">Tìm kiếm</button>
+    </div>
+
+    <table class="transfer-table">
+        <thead>
+            <tr>
+                <th><input type="checkbox"></th>
+                <th>STT</th>
+                <th>Thời gian yêu cầu</th>
+                <th>Tên người nhận</th>
+                <th>STK nhận</th>
+                <th>Ngân hàng nhận</th>
+                <th>Số tiền chuyển (VNĐ)</th>
+                <th>Phí (VNĐ)</th>
+                <th>Loại phí</th>
+                <th>Loại chuyển tiền</th>
+                <th>Trạng thái</th>
+                <th>Chi tiết</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><input type="checkbox"></td>
+                <td>1</td>
+                <td>03/05/2021, 00:00</td>
+                <td>Võ Thị Quỳnh</td>
+                <td>132592298</td>
+                <td>Techcombank</td>
+                <td>10,000,000</td>
+                <td>1,000</td>
+                <td>--</td>
+                <td>Nhanh</td>
+                <td class="status pending">Chờ thanh toán</td>
+                <td class="actions">
+                    <span class="edit">✎</span>
+                    <span class="delete">🗑</span>
+                </td>
+            </tr>
+            <tr>
+                <td><input type="checkbox"></td>
+                <td>2</td>
+                <td>03/05/2021, 00:00</td>
+                <td>Võ Thị Quỳnh</td>
+                <td>132592298</td>
+                <td>Techcombank</td>
+                <td>10,000,000</td>
+                <td>1,000</td>
+                <td>--</td>
+                <td>Nhanh</td>
+                <td class="status success">Đã thanh toán</td>
+                <td class="actions">
+                    <span class="edit">✎</span>
+                    <span class="delete">🗑</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <footer>
+        <div class="footer-container">
+        <div class="footer-gradient"></div>
+        
+        <div class="status-section">
+            <div class="connection-status">
+                <span class="status-text">Trạng thái:</span>
+                <div class="status-indicator"></div>
+                <span class="connected">connected</span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="network-section">
+            <div class="network-info">Navisoft</div>
+              
+        </div>
+    </div>
+    </footer>
+
+    <script src = "../JS/figma5.js"></script>
+</body>
+</html>

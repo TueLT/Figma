@@ -1,0 +1,99 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #121212;
+  color: #fff;
+}
+
+.ten-gia-container {
+  width: 440px;
+  height: 504px;
+  background-color: #1e1e2f;
+  border-radius: 8px;
+  padding: 0 12px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: absolute;
+  top: 232px;
+  left: 1120px;
+  box-sizing: border-box;
+}
+
+.ten-gia-header {
+  width: 416px;
+  height: 44px;
+  display: flex;
+  gap: 40px;
+  border-bottom: 1px solid #333; /* mô phỏng border-bottom-width */
+  align-items: center;
+  padding-left: 8px;
+  box-sizing: border-box;
+}
+
+
+.tab {
+  font-size: 14px;
+  color: #aaa;
+  cursor: pointer;
+  padding-bottom: 4px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.tab.active {
+  color: #6d28d9;
+  border-bottom: 2px solid #6d28d9;
+  background: rgba(96, 165, 250, 0.1);
+}
+
+
+.ten-gia-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+.table-header, .table-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  text-align: center;
+  align-items: center;
+}
+
+.table-header {
+  font-weight: bold;
+  color: #aaa;
+  border-bottom: 1px solid #333;
+  padding-bottom: 6px;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  text-align: center;
+  align-items: center;
+  font-size: 13px;
+}
+
+.bid-volume {
+  background-color: red; /* đỏ đậm */
+  color: #fff; /* đỏ tươi */
+  
+  padding: 2px 4px;
+}
+
+.ask-volume {
+  background-color: green; /* xanh lá đậm */
+  color: #fff; /* xanh lá sáng */
+  
+  padding: 2px 4px;
+}
+
+.bid-price, .ask-price {
+  background-color: #1e1e2f; /* cùng màu nền bảng */
+  color: #00e0ff; /* xanh cyan sáng */
+}
+

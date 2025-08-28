@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyển khoản</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .transfer-container {
+            background: #2a2d47;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: #3d4166;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #4a4d6e;
+        }
+
+        .header h2 {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .help-link {
+            color: #7c8db5;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #7c8db5;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .form-content {
+            padding: 24px;
+            color: white;
+        }
+
+        .transfer-type {
+            margin-bottom: 24px;
+        }
+
+        .transfer-type h3 {
+            color: #7c8db5;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #667eea;
+        }
+
+        .radio-option label {
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #7c8db5;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .sender-info {
+            background: #1e1f35;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .sender-name {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .sender-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .account-info {
+            color: #7c8db5;
+            font-size: 14px;
+        }
+
+        .balance {
+            color: #7c8db5;
+            font-size: 14px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            background: #1e1f35;
+            border: 1px solid #3d4166;
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: white;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-input::placeholder {
+            color: #7c8db5;
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+        }
+
+        .amount-input {
+            position: relative;
+        }
+
+        .currency {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7c8db5;
+            font-size: 14px;
+        }
+
+        .amount-available {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .available-amount {
+            color: #7c8db5;
+        }
+
+        .use-all {
+            color: #667eea;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .form-textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .char-count {
+            text-align: right;
+            color: #7c8db5;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #7c8db5;
+            border: 1px solid #3d4166;
+        }
+
+        .btn-secondary:hover {
+            background: #3d4166;
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            .transfer-container {
+                margin: 10px;
+                border-radius: 12px;
+            }
+            
+            .form-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="transfer-container">
+        <div class="header">
+            <h2>Chuyển khoản</h2>
+            <a href="#" class="help-link">Hướng dẫn giao dịch liền 24/7</a>
+            <button class="close-btn">×</button>
+        </div>
+
+        <div class="form-content">
+            <div class="transfer-type">
+                <h3>Loại chuyển tiền</h3>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="internal" name="transfer_type" checked>
+                        <label for="internal">Chuyển tiền nội ngân hàng</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="external" name="transfer_type">
+                        <label for="external">Chuyển tiền ngoại bộ</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Người chuyển nhận</label>
+                <div class="sender-info">
+                    <div class="sender-name">Do Duy Sang</div>
+                    <div class="sender-details">
+                        <div class="account-info">
+                            <div>CCC19 15 chính</div>
+                            <div>012****265</div>
+                        </div>
+                        <div class="balance">
+                            <div>TACK chuyển</div>
+                            <div>666688B8DT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Người nhận tiền</label>
+                <input type="text" class="form-input" placeholder="Tài khoản nhận">
+            </div>
+
+            <div class="form-group">
+                <label>Tên ngân hàng</label>
+                <select class="form-select">
+                    <option>Chọn</option>
+                    <option>Vietcombank</option>
+                    <option>BIDV</option>
+                    <option>Agribank</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Họ tên</label>
+                <input type="text" class="form-input" placeholder="--">
+            </div>
+
+            <div class="form-group">
+                <label>Số tiền chuyển</label>
+                <div class="amount-input">
+                    <input type="text" class="form-input" placeholder="Nhập..." style="padding-right: 50px;">
+                    <span class="currency">VND</span>
+                </div>
+                <div class="amount-available">
+                    <span class="available-amount">Số dư có thể chuyển: 100,000,000 VND</span>
+                    <a href="#" class="use-all">Chuyển tất cả</a>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Nội dung chuyển</label>
+                <textarea class="form-textarea" placeholder="Nhập..."></textarea>
+                <div class="char-count">0/200</div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary">Hủy</button>
+                <button class="btn btn-secondary">Tiếp tục</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Xử lý đếm ký tự trong textarea
+        const textarea = document.querySelector('.form-textarea');
+        const charCount = document.querySelector('.char-count');
+        
+        textarea.addEventListener('input', function() {
+            const currentLength = this.value.length;
+            charCount.textContent = `${currentLength}/200`;
+        });
+
+        // Xử lý chuyển tất cả
+        const useAllBtn = document.querySelector('.use-all');
+        const amountInput = document.querySelector('.amount-input input');
+        
+        useAllBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            amountInput.value = '100,000,000';
+        });
+
+        // Xử lý định dạng số tiền
+        amountInput.addEventListener('input', function() {
+            let value = this.value.replace(/,/g, '');
+            if (!isNaN(value) && value !== '') {
+                this.value = parseInt(value).toLocaleString();
+            }
+        });
+    </script>
+</body>
+</html>
